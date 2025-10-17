@@ -1,0 +1,17 @@
+filebeat.inputs:
+  - type: journald
+    id: ssh-journald
+    include_matches.match:
+      - _SYSTEMD_UNIT=sshd.service
+      - _SYSTEMD_UNIT=sshd-session@.service
+    enabled: true
+
+output.elasticsearch:
+  hosts: ["localhost:9200"]
+
+setup.kibana:
+  host: "localhost:5601"
+
+processors:
+  - add_host_metadata: ~
+  - add_cloud_metadata: ~

@@ -1,0 +1,10 @@
+{
+  "attributes": {
+    "title": "SSH Failed Login Attempts",
+    "description": "Saved search for failed SSH logins",
+    "columns": ["@timestamp", "message", "source.ip", "host.name"],
+    "kibanaSavedObjectMeta": {
+      "searchSourceJSON": "{\"query\":{\"query\":\"_SYSTEMD_UNIT: 'ssh.service' and message: 'Failed password'\",\"language\":\"kuery\"},\"filter\":[]}"
+    }
+  }
+}

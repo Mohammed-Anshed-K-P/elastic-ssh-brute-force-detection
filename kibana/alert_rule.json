@@ -1,0 +1,25 @@
+{
+  "name": "SSH Failed Login Attempts Alert",
+  "alertTypeId": "threshold",
+  "consumer": "alerts",
+  "schedule": {
+    "interval": "10m"
+  },
+  "actions": [],
+  "params": {
+    "index": ["filebeat-*"],
+    "timeField": "@timestamp",
+    "threshold": [5],
+    "thresholdComparator": ">",
+    "groupBy": ["source.ip"],
+    "filter": [
+      {
+        "query": {
+          "query": "_SYSTEMD_UNIT: \"ssh.service\" AND message: \"Failed password\"",
+          "language": "kuery"
+        }
+      }
+    ]
+  },
+  "tags": ["security", "ssh", "failed_login"]
+}
